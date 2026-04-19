@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Метамышление | Узнай свою готовность к нему</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f1f3f5;
+            color: #1e2a3e;
+            padding: 20px 12px 50px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 24px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .slogan {
+            font-size: 0.9rem;
+            color: #5c6f87;
+            border-left: 3px solid #3b82f6;
+            padding-left: 12px;
+            margin-bottom: 24px;
+            margin-top: 4px;
+        }
+        .sub {
+            color: #5c6f87;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 20px;
+        }
+        .question {
+            margin-bottom: 24px;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 16px;
+        }
+        .question-text {
+            font-weight: 500;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .opt-btn {
+            flex: 1;
+            min-width: 70px;
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 8px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e2a3e;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .opt-btn.active {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 2px 6px rgba(59,130,246,0.3);
+        }
+        .submit-btn {
+            background: #1e2a3e;
+            color: white;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 60px;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+        }
+        .submit-btn:active {
+            transform: scale(0.97);
+            background: #0f1722;
+        }
+        .result {
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 24px 20px;
+            margin-top: 16px;
+            border-left: 6px solid #3b82f6;
+        }
+        .result h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .score {
+            font-family: monospace;
+            background: #e9edf2;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+        .result-desc {
+            margin-top: 16px;
+            line-height: 1.45;
+            color: #2c3e50;
+        }
+        .copy-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 16px;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .copy-btn:active {
+            transform: scale(0.97);
+            background: #2563eb;
+        }
+        .footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7e8a98;
+            margin-top: 30px;
+        }
+        .reset-btn {
+            background: none;
+            border: 1px solid #cbd5e1;
+            padding: 8px 20px;
+            border-radius: 60px;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        hr {
+            margin: 16px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+        @media (max-width: 500px) {
+            .options { gap: 6px; }
+            .opt-btn { font-size: 0.75rem; padding: 8px 4px; }
+            .card { padding: 18px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>🧠 Метамышление</h1>
+        <div class="slogan">узнай свою готовность к нему</div>
+        <div class="sub">
+            ⚡ 12 вопросов. Отвечайте первым импульсом.<br>
+            • Да — почти всегда так<br>
+            • Скорее да — чаще так, чем нет<br>
+            • Скорее нет — чаще не так, чем да<br>
+            • Нет — почти никогда так
+        </div>
+        
+        <div id="questions-container"></div>
+        
+        <button class="submit-btn" id="submitBtn">🔍 Узнать результат</button>
+        <div id="result-container"></div>
+        <div style="text-align: center;">
+            <button class="reset-btn" id="resetBtn">⟳ Пройти заново</button>
+        </div>
+        <div class="footer">
+            Линейное мышление vs Метамышление. Готовность к сложности, контексту и противоречиям.
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========= ВОПРОСЫ 1–12 ==========
+    // Линейные (L): 2,4,6,8,10,12
+    // Мета (M): 1,3,5,7,9,11
+    const questions = [
+        { id: 1, text: "В сложной ситуации я сразу вижу несколько возможных путей и держу их в уме одновременно." },
+        { id: 2, text: "Я считаю, что у большинства проблем есть одно правильное решение, и моя задача — его найти." },
+        { id: 3, text: "Когда я злюсь, я стараюсь понять, о чём эта злость меня предупреждает, а не просто подавить её." },
+        { id: 4, text: "Мне трудно замечать первые признаки голода, усталости или напряжения — я осознаю их, когда уже «припекло»." },
+        { id: 5, text: "Если я устал, я могу договориться с собой: «сейчас отдохну, потом сделаю» — и это работает." },
+        { id: 6, text: "У меня есть строгий внутренний судья, который оценивает почти всё, что я делаю." },
+        { id: 7, text: "Когда я ошибаюсь, я сначала пытаюсь понять, что меня к этому привело, а не винить себя." },
+        { id: 8, text: "Если тело хочет не того, что «я», это сбой, который надо исправить." },
+        { id: 9, text: "Я спокойно отношусь к тому, что во мне могут жить противоречивые желания и позиции — это нормально." },
+        { id: 10, text: "Когда я поступаю не так, как планировал, я склонен винить себя." },
+        { id: 11, text: "Я могу одновременно удерживать в голове несколько противоречащих идей, не выбирая одну как «истинную»." },
+        { id: 12, text: "Меня раздражает, когда человек не может определиться и держит в голове противоречия." }
+    ];
+
+    const linearIds = [2,4,6,8,10,12];
+    const metaIds = [1,3,5,7,9,11];
+
+    let answers = {};
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        questions.forEach(q => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `q-${q.id}`;
+            qDiv.innerHTML = `
+                <div class="question-text">${q.id}. ${q.text}</div>
+                <div class="options" data-qid="${q.id}">
+                    <button class="opt-btn" data-value="yes">✅ Да</button>
+                    <button class="opt-btn" data-value="rather_yes">🟢 Скорее да</button>
+                    <button class="opt-btn" data-value="rather_no">🟠 Скорее нет</button>
+                    <button class="opt-btn" data-value="no">❌ Нет</button>
+                </div>
+            `;
+            container.appendChild(qDiv);
+            
+            const saved = answers[q.id];
+            if (saved) {
+                const btns = qDiv.querySelectorAll('.opt-btn');
+                btns.forEach(btn => {
+                    if (btn.getAttribute('data-value') === saved) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+        });
+
+        document.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const parentOptions = btn.closest('.options');
+                const qid = parseInt(parentOptions.dataset.qid);
+                const value = btn.getAttribute('data-value');
+                answers[qid] = value;
+                parentOptions.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    }
+
+    function computeResult() {
+        let linearCount = 0;
+        let metaCount = 0;
+        
+        for (let i = 1; i <= 12; i++) {
+            const ans = answers[i];
+            if (!ans) continue;
+            const isYes = (ans === 'yes' || ans === 'rather_yes');
+            if (!isYes) continue;
+            
+            if (linearIds.includes(i)) linearCount++;
+            if (metaIds.includes(i)) metaCount++;
+        }
+        
+        const diff = metaCount - linearCount;
+        let mode = '';
+        let description = '';
+        let readiness = '';
+        
+        if (diff <= -4) {
+            mode = 'Жёсткое линейное мышление';
+            description = 'Вы ищете один путь, один ответ. Противоречия вас раздражают. Вы эффективны в стабильных системах, но теряетесь в хаосе. Метамышление для вас — пока чуждая оптика.';
+            readiness = 'Низкая. Начните с малого: пробуйте удерживать две точки зрения одновременно.';
+        } else if (diff <= -2) {
+            mode = 'Склонность к линейному мышлению';
+            description = 'Вы цените определённость и порядок, но способны замечать нюансы. Переход к метамышлению требует усилий и энергии.';
+            readiness = 'Нижняя граница средней. Вы уже замечаете противоречия, но часто давите их.';
+        } else if (diff <= 1) {
+            mode = 'Смешанный тип мышления';
+            description = 'Вы живёте в конфликте между «должен быть один ответ» и «их много». Это интеллектуально честно, но утомительно. Вы уже на пороге метамышления.';
+            readiness = 'Средняя. Учитесь не давить противоречия, а наблюдать за ними.';
+        } else if (diff <= 3) {
+            mode = 'Склонность к метамышлению';
+            description = 'Вы видите несколько слоёв реальности, удерживаете противоречия, слышите разные голоса внутри. Ваша слабость — сложность в принятии быстрых решений.';
+            readiness = 'Высокая. Вы готовы. Ваша задача — не углубляться дальше, а научиться выключать метарежим, когда нужна скорость.';
+        } else {
+            mode = 'Жёсткое метамышление';
+            description = 'Вы мыслите системами, сетями, контекстами. Вам тесно в линейных инструкциях. Ваш риск — паралич анализа.';
+            readiness = 'Очень высокая. Вы готовы к метамышлению, но иногда страдаете от его медлительности. Учитесь быстро сворачивать в линейный режим по запросу.';
+        }
+        
+        return { linearCount, metaCount, diff, mode, description, readiness };
+    }
+    
+    function copyResultToClipboard() {
+        const { linearCount, metaCount, diff, mode, description, readiness } = computeResult();
+        const text = `Метамышление — результат теста:
+        
+📊 Линейное: ${linearCount} / 6
+📊 Мета: ${metaCount} / 6
+📊 Разница: ${diff >=0 ? '+' : ''}${diff}
+
+🧠 Тип мышления: ${mode}
+
+📖 Описание: ${description}
+
+🧭 Готовность к метамышлению: ${readiness}
+
+— 
+Тест «Метамышление»: узнай свою готовность к нему.`;
+        
+        navigator.clipboard.writeText(text).then(() => {
+            const copyBtn = document.getElementById('copyResultBtn');
+            const originalText = copyBtn.innerText;
+            copyBtn.innerText = '✅ Скопировано!';
+            setTimeout(() => {
+                copyBtn.innerText = originalText;
+            }, 2000);
+        }).catch(() => {
+            alert('Не удалось скопировать. Попробуйте вручную.');
+        });
+    }
+    
+    function showResult() {
+        let answered = 0;
+        for (let i = 1; i <= 12; i++) {
+            if (answers[i]) answered++;
+        }
+        if (answered < 12) {
+            alert(`⚠️ Вы ответили только на ${answered} из 12 вопросов. Ответьте на все, чтобы получить точный результат.`);
+            return;
+        }
+        
+        const { linearCount, metaCount, diff, mode, description, readiness } = computeResult();
+        const resultDiv = document.getElementById('result-container');
+        resultDiv.innerHTML = `
+            <div class="result">
+                <h3>📊 Ваш тип мышления</h3>
+                <div class="score">Линейное: ${linearCount} / 6 &nbsp;&nbsp;|&nbsp;&nbsp; Мета: ${metaCount} / 6 &nbsp;&nbsp;|&nbsp;&nbsp; Δ = ${diff >=0 ? '+' : ''}${diff}</div>
+                <div style="font-size: 1.3rem; font-weight: 700; margin: 12px 0 6px;">${mode}</div>
+                <div class="result-desc">${description}</div>
+                <hr />
+                <div style="font-size: 0.9rem; background: #eef2ff; padding: 12px; border-radius: 20px; margin-top: 12px;">
+                🧭 <strong>Готовность к метамышлению:</strong> ${readiness}
+                </div>
+                <button class="copy-btn" id="copyResultBtn">📋 Копировать результаты</button>
+                <hr />
+                <div style="font-size: 0.8rem; color: #4b5563; margin-top: 12px;">
+                💡 <strong>Что это значит?</strong><br>
+                • <strong>Линейное мышление</strong> — поиск одного правильного ответа, последовательная обработка. Энергозатратно в хаотичной среде.<br>
+                • <strong>Метамышление</strong> — удержание множества перспектив, работа с противоречиями, оперирование связями между объектами. Энергоэффективно в сложной среде, но может тормозить в быстрых решениях.<br>
+                • Результат — не диагноз, а описание вашего режима по умолчанию.
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('copyResultBtn').addEventListener('click', copyResultToClipboard);
+        
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    
+    function resetTest() {
+        answers = {};
+        renderQuestions();
+        const resultDiv = document.getElementById('result-container');
+        resultDiv.innerHTML = '';
+    }
+    
+    renderQuestions();
+    document.getElementById('submitBtn').addEventListener('click', showResult);
+    document.getElementById('resetBtn').addEventListener('click', resetTest);
+</script>
+</body>
+</html>
